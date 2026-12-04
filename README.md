@@ -81,12 +81,11 @@ Make sure you download the version that matches your Minecraft version.
 
 We've matched our add-on version numbers with Minecraft Bedrock since 26.0.
 
-**XX.XX0.\***: XX.XX0 is your Minecraft version, e.g., `26.60`.
-If you have MC 26.66, then go for the add-on `26.60`.
-
-**\*.\*.XX**: XX is the patch number. Doesn't have to match your Minecraft
-version. Only used for the add-on's internal changes. e.g., `26.20.1`, 1 is
-the patch number.
+- **XX.XX0.\***: XX.XX0 is your Minecraft version, e.g., `26.60`.
+  If you have MC 26.66, then go for the add-on `26.60`.
+- **\*.\*.XX**: XX is the patch number. Doesn't have to match your Minecraft
+  version. Only used for the add-on's internal changes. e.g., `26.20.1`, 1 is
+  the patch number.
 
 Have a version from *1.20&ndash;1.21.32*? Check out our [old releases][dload]
 and find your Minecraft version.
