@@ -29,9 +29,9 @@ kinds of info you may need:
 
 - **Block ID** (i.e., `minecraft:log`)
 - **Location** (`0 1 2`)
-- **Matter state** (solid, liquid, gas)
+- **Matter state\*** (solid, liquid, gas)
 - **Redstone power** (amount of redstone, 0-15)
-- **Hard block** (passable by arrows?)
+- **Hard block\*** (passable by arrows?)
 - **Property states** (`pillar_axis`, `waterlogged`, etc.)
 - **Tags** (`#wood`, `#log`, etc.)
 
@@ -65,16 +65,6 @@ harder to ensure you're selecting the right version.
 our official GitHub repo. Other sites may host *unofficial, outdated, or
 unsafe copies* that could contain malware or break your game.
 
-### 📦 On [CurseForge][curseforge-dl]
-
-If you're on mobile, switch to "Desktop Mode" so the download button
-appears. Then:
-
-1. Click **"Filter By"** (on the left)
-2. Select your Minecraft version
-3. Pick the matching add-on release
-4. Click **"Download"** (the middle button, not the one on the far right)
-
 ## 🧱 Version Compatibility
 
 This add-on supports Minecraft Bedrock **1.20.0 and above**.
@@ -89,16 +79,19 @@ Make sure you download the version that matches your Minecraft version.
 
 We've matched our add-on version numbers with Minecraft Bedrock since 26.0.
 
-- **1st &amp; 2nd number**: The Minecraft version the add-on works with. If
-  your game is older, it might not work.
-- **3rd number**: The add-on's patch number. It doesn't have to match your
-  Minecraft version &mdash; only the first two numbers matter.
+**XX.XX0.\***: XX.XX0 is your Minecraft version, e.g., `26.60`.
+If you have MC 26.66, then go for the add-on `26.60`.
 
-Have an older Minecraft version (1.20.0 &ndash; 1.21.132)? Check our
-[old releases][curseforge-dl], which use use the old version style starting
-with *1.x.x*.
+**\*.\*.XX**: XX is the patch number. Doesn't have to match your Minecraft
+version. Only used for the add-on's internal changes. e.g., `26.20.1`, 1 is
+the patch number.
 
-This new version system makes it easier to find the correct version.
+Have a version from *1.20&ndash;1.21.32*? Check out our [old releases][dload]
+and find your Minecraft version.
+
+This new system makes it easier to find the correct version.
+
+*We don't strictly follow [SemVer](https://semver.org).*
 
 ## 📜 License
 
