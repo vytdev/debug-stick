@@ -44,7 +44,7 @@ Very useful for mapmakers, redstoners, or just curious players!
 
 ## 🎁 How To Get It?
 
-1. Download the add-on for your Minecraft version.
+1. [Download the add-on][curseforge-dl] for your Minecraft version.
 2. Import the add-on to Minecraft.
 3. Activate it in your world.
 4. If your Minecraft version is *lower than 1.20.30*, enable
@@ -77,8 +77,8 @@ We've matched our add-on version numbers with Minecraft Bedrock since 26.0.
   version. Only used for the add-on's internal changes. e.g., `26.20.1`, 1 is
   the patch number.
 
-Have a version from *1.20&ndash;1.21.32*? Check out our [old releases][dload]
-and find your Minecraft version.
+Have a version from *1.20&ndash;1.21.32*? Check out our
+[old releases][curseforge-dl] and find your Minecraft version.
 
 This new system makes it easier to find the correct version.
 
