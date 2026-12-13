@@ -11,6 +11,7 @@ This add-on lets you mess with the "block properties" in-game, just like the
 Java-exclusive debug stick item. Tap blocks to change their states. Long-press
 to choose what you wanna change. Sneak and tap to get detailed info.
 
+
 ## ✨ What Can You Do?
 
 - **Tap blocks** to cycle through their states (e.g., waterlog chests, lit
@@ -19,6 +20,7 @@ to choose what you wanna change. Sneak and tap to get detailed info.
   block, type of wood, etc.)
 - **Sneak + tap** to show detailed info about a block (more on that below!)
 - **Actionbar messages** help you figure out what you're changing!
+
 
 ## 🔍 Block Viewer (Bonus Feature!)
 
@@ -39,6 +41,7 @@ Very useful for mapmakers, redstoners, or just curious players!
 
 *(This feature requires Minecraft Bedrock 1.20.60 or higher)*
 
+
 ## 🎁 How To Get It?
 
 1. Download the add-on for your Minecraft version.
@@ -52,20 +55,8 @@ Very useful for mapmakers, redstoners, or just curious players!
 7. Type `/give @s vyt:debug_stick`, or find it in the Creative menu.
 8. That's it!
 
-## 📂 Where To Download?
 
-To get the **correct version for your Minecraft**, please use our CurseForge
-download page. It can easily help you sort and find the version that works
-with your game.
-
-You can also download directly here on MCPEDL, though it may be a bit
-harder to ensure you're selecting the right version.
-
-**Important:** Only download from CurseForge, the official MCPEDL page, or
-our official GitHub repo. Other sites may host *unofficial, outdated, or
-unsafe copies* that could contain malware or break your game.
-
-## 🧱 Version Compatibility
+## 🧱 Requirements
 
 This add-on supports Minecraft Bedrock **1.20.0 and above**.
 
@@ -75,13 +66,14 @@ This add-on supports Minecraft Bedrock **1.20.0 and above**.
 
 Make sure you download the version that matches your Minecraft version.
 
+
 ## 📎 Version Naming
 
 We've matched our add-on version numbers with Minecraft Bedrock since 26.0.
 
-- **XX.X0.\***: XX.X0 is your Minecraft version, e.g., `26.60`.
+- `AA.B0.CC`: **AA.B0** your Minecraft version, e.g., `26.60`.
   If you have MC 26.66, then go for the add-on `26.60`.
-- **\*.\*.X**: X is the patch number. Doesn't have to match your Minecraft
+- `AA.B0.CC`: **CC** is the patch number. Doesn't have to match your Minecraft
   version. Only used for the add-on's internal changes. e.g., `26.20.1`, 1 is
   the patch number.
 
@@ -91,6 +83,7 @@ and find your Minecraft version.
 This new system makes it easier to find the correct version.
 
 *We don't strictly follow [SemVer](https://semver.org).*
+
 
 ## 📜 License
 

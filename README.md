@@ -36,7 +36,7 @@ to choose what you wanna change. Sneak and tap to get detailed info.
 ![Block Viewer Image][img-blk-viewer]
 
 This is a Bedrock-only thing I've added! Just sneak and tap a block to get all
-the kinds of info you may need:
+kinds of info you may need:
 
 - **Block ID** (i.e., `minecraft:log`)
 - **Location** (`0 1 2`)
@@ -66,7 +66,7 @@ Very useful for mapmakers, redstoners, or just curious players!
 8. That's it!
 
 
-## 🧱 Version Compatibility
+## 🧱 Requirements
 
 This add-on supports Minecraft Bedrock **1.20.0 and above**.
 
@@ -81,9 +81,9 @@ Make sure you download the version that matches your Minecraft version.
 
 We've matched our add-on version numbers with Minecraft Bedrock since 26.0.
 
-- **XX.X0.\***: XX.X0 is your Minecraft version, e.g., `26.60`.
+- `AA.B0.CC`: **AA.B0** your Minecraft version, e.g., `26.60`.
   If you have MC 26.66, then go for the add-on `26.60`.
-- **\*.\*.X**: X is the patch number. Doesn't have to match your Minecraft
+- `AA.B0.CC`: **CC** is the patch number. Doesn't have to match your Minecraft
   version. Only used for the add-on's internal changes. e.g., `26.20.1`, 1 is
   the patch number.
 
