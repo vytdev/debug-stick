@@ -7,14 +7,13 @@
  * See LICENSE for the full terms.
  */
 
+import { ItemStack } from '@minecraft/server';
+
 import {
   BlockType,
   PropName
 } from './helpers.js';
 
-
-// TODO: try dynamic properties
-const record: Record<string, Record<BlockType, PropName>> = {};
 
 /**
  * @class
@@ -27,23 +26,18 @@ export class DebugPropertySelections {
    * Creates a new {@link DebugPropertySelections} instance.
    * @param id The persistence ID.
    */
-  constructor(id: string) {
-    this.id = id;
-    this._selections = record[id] ?? (record[id] = {});
+  constructor(item: ItemStack) {
+    this.item = item;
   }
+
+  /** Dynamic property key prefix */
+  static readonly STORAGE_ID_PREFIX = 'sel$';
 
   /**
    * @readonly
-   * The persistence ID.
+   * The item.
    */
-  readonly id: string;
-
-  /**
-   * @private
-   * A table of selected block properties.
-   */
-  private _selections: Record<BlockType, PropName>;
-
+  readonly item: ItemStack;
 
   /**
    * Get the currently selected prop of the debug stick tool for the given
@@ -51,8 +45,9 @@ export class DebugPropertySelections {
    * @param blockType The block type identifier.
    * @returns The selected prop or null if not yet set.
    */
-  getForBlock(blockType: BlockType): PropName | null {
-    return this._selections[blockType] ?? null;
+  getForBlock(blockType: BlockType): PropName {
+    return this.item.getDynamicProperty(
+        DebugPropertySelections.STORAGE_ID_PREFIX + blockType) as PropName;
   }
 
 
@@ -63,6 +58,7 @@ export class DebugPropertySelections {
    * @param prop The name of the property to be set as selected.
    */
   setForBlock(blockType: BlockType, prop: PropName): void {
-    this._selections[blockType] = prop;
+    this.item.setDynamicProperty(
+        DebugPropertySelections.STORAGE_ID_PREFIX + blockType, prop);
   }
 }

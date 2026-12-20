@@ -9,6 +9,7 @@
 
 import {
   Block,
+  ItemStack,
   Player,
   RawMessage
 } from '@minecraft/server';
@@ -28,12 +29,13 @@ export class DebugStickContext<T> {
    * @param player The player who initiated the event.
    * @param event The corresponding event that triggered the callback.
    */
-  constructor(block: Block, player: Player, event: T) {
+  constructor(block: Block, player: Player, item: ItemStack, event: T) {
     this.block = block;
     this.player = player;
+    this.item = item;
     this.event = event;
     // TODO: item-bound selection data
-    this.sels = new DebugPropertySelections(player.id);
+    this.sels = new DebugPropertySelections(item);
   }
 
   /**
@@ -45,6 +47,11 @@ export class DebugStickContext<T> {
    * The player who initiated the event.
    */
   readonly player: Player;
+
+  /**
+   * The corresponding Debug Stick item.
+   */
+  readonly item: ItemStack;
 
   /**
    * The event.

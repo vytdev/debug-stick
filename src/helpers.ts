@@ -7,13 +7,12 @@
  * See LICENSE for the full terms.
  */
 
-import { defer } from './utils.js';
-
 import {
   Block,
   BlockPermutation,
   BlockStates,
   LiquidType,
+  system,
 } from '@minecraft/server';
 
 import { BlockStateSuperset } from '@minecraft/vanilla-data';
@@ -87,8 +86,8 @@ export function fullBlockStateUpdate(
 
   dim.setBlockType(loc, 'minecraft:air');
 
-  // update the block next tick
-  defer(() => {
+  /* update next tick */
+  system.run(() => {
     dim.setBlockPermutation(loc, newPermu);
     if (canBeWaterlogged)
       dim.getBlock(loc)?.setWaterlogged(isWaterlogged);
@@ -119,7 +118,7 @@ export function getPropValidValues(prop: PropName): PropValue[]
 {
   if (prop === 'waterlogged')
     return [false, true];
-  return BlockStates.get(prop).validValues;
+  return BlockStates.get(prop)?.validValues ?? [];
 }
 
 

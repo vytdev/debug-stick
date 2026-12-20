@@ -14,11 +14,17 @@ export const runtimeConfigTable = {
   version:      config.packVersion,
   minMcVer:     config.minMcVersion,
   apiVer:       config.dependencies['@minecraft/server'],
-  uiApiVer:     config.dependencies['@minecraft/server-ui'],
   branch:       currBranch,
   commit:       currCommit,
-  shCommit:     currCommit.slice(0, 7),
 };
+
+/**
+ * Substitution table.
+ */
+export const subTab = {
+  ...runtimeConfigTable,
+  shCommit:     currCommit.slice(0, 7),
+}
 
 
 /**

@@ -1,5 +1,5 @@
 import config from '../config.js';
-import { runtimeConfigTable as subTab } from './gen_config.js';
+import { subTab } from './gen_config.js';
 import { formatString } from './utils.js';
 
 

@@ -7,29 +7,7 @@
  * See LICENSE for the full terms.
  */
 
-import {
-  system
-} from '@minecraft/server';
-
 import config from './config.js';
-
-
-/**
- * Defer the execution of a function.
- * @param func The function to delay.
- * @param args Arguments.
- * @returns Promise with the result of the function.
- */
-export function defer<A extends any[], R>(
-    func: (...args: A) => R, ...args: A): Promise<R>
-{
-  return new Promise((res, rej) => {
-    system.run(() => {
-      try { res(func.apply({}, args)); }
-      catch (e) { rej(e); }
-    })
-  })
-}
 
 
 /**
@@ -50,7 +28,7 @@ export function cycleArray<T>(arr: Array<T>, curr: T): T {
  * @returns [isError, result]
  */
 export function safeCall<A extends any[], R>(
-    func: (...args: A) => R, ...args: A): [false, R] | [true, string]
+    func: (...args: A) => R, ...args: A): [false, R] | [true, any]
 {
   try {
     return [false, func.apply({}, args)];
@@ -60,12 +38,11 @@ export function safeCall<A extends any[], R>(
     msg    += 'Please report this issue on GitHub:\n';
     msg    += '  https://github.com/vytdev/debug-stick/issues/new\n';
     msg    += '\n';
-    msg    += 'add-on version: '        + config.version + '\n';
-    msg    += '@minecraft/server: '     + config.apiVer + '\n';
-    msg    += '@minecraft/server-ui: '  + config.uiApiVer + '\n';
-    msg    += 'min_engine_version: '    + config.minMcVer + '\n';
-    msg    += 'branch: '                + config.branch + '\n';
-    msg    += 'commit: '                + config.shCommit + '\n';
+    msg    += 'version: '           + config.version           + '\n';
+    msg    += 'mc version: >= '     + config.minMcVer          + '\n';
+    msg    += 'api version: '       + config.apiVer            + '\n';
+    msg    += 'branch: '            + config.branch            + '\n';
+    msg    += 'commit: '            + config.commit.slice(0,7) + '\n';
     msg    += '\n';
 
     msg += e;
@@ -74,6 +51,6 @@ export function safeCall<A extends any[], R>(
       msg += `\n${e.stack}`;
 
     console.error(msg);
-    return [true, msg];
+    return [true, e];
   }
 }

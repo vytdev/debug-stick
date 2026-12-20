@@ -7,7 +7,7 @@
  * See LICENSE for the full terms.
  */
 
-import { cycleArray, defer, safeCall } from './utils.js';
+import { cycleArray } from './utils.js';
 import { DebugStickContext } from './context.js';
 
 import {
@@ -19,7 +19,6 @@ import {
 import {
   PlayerBreakBlockBeforeEvent,
   PlayerInteractWithBlockBeforeEvent,
-  world,
 } from '@minecraft/server';
 
 
@@ -129,85 +128,4 @@ export function displayBlockInfo(ctx:
 {
   const info = genBlockViewerText(ctx);
   ctx.notify(info);
-}
-
-
-// Java behaviour:
-// - left-click = select property
-// - right-click = change state value
-// - shift + (left-or-right-)click = cycle in reverse
-
-// This behaviour:
-// - left-click = select property
-// - right-click = change state value
-// - shift + right-click = block viewer
-
-
-
-let isEnabled = false 
-let blockInteractListener: any;
-let breakBlockListener: any;
-
-
-/**
- * Registers event listeners for vyt:debug_stick.
- */
-export function enableDebugStick() {
-  if (isEnabled)
-    return;
-  isEnabled = true;
-
-
-  // Short tap/click triggers.
-  blockInteractListener = world.beforeEvents
-      .playerInteractWithBlock.subscribe(ev =>
-  {
-    if (ev.itemStack?.typeId != DEBUG_STICK_ID)
-      return;
-    ev.cancel = true;
-
-    const ctx = new DebugStickContext(ev.block, ev.player, ev);
-
-    defer(() => {
-      let isError, result;
-      if (ev.player.isSneaking)   // show block viewer
-        [isError, result] = safeCall(displayBlockInfo, ctx);
-      else
-        [isError, result] = safeCall(updateBlockProperty, ctx);
-      if (isError)
-        ev.player.sendMessage('§c' + result);
-      });
-  });
-
-
-  // Long press/block break triggers.
-  breakBlockListener = world.beforeEvents
-      .playerBreakBlock.subscribe(ev =>
-  {
-    if (ev.itemStack?.typeId != DEBUG_STICK_ID)
-      return;
-    ev.cancel = true;
-
-    const ctx = new DebugStickContext(ev.block, ev.player, ev);
-
-    defer(() => {
-      let [isError, result] = safeCall(changeSelectedProperty, ctx);
-      if (isError)
-        ev.player.sendMessage('§c' + result);
-    });
-  });
-}
-
-
-/**
- * Deregisters event listeners for vyt:debug_stick.
- */
-export function disableDebugStick() {
-  if (!isEnabled)
-    return;
-  isEnabled = false;
-  world.beforeEvents.playerInteractWithBlock
-        .unsubscribe(blockInteractListener);
-  world.beforeEvents.playerBreakBlock
-        .unsubscribe(breakBlockListener);
 }

@@ -24,11 +24,6 @@ export interface Config {
   apiVer: string,
 
   /**
-   * @minecraft/server-ui version
-   */
-  uiApiVer: string,
-
-  /**
    * Which branch this build was from?
    */
   branch: string,
@@ -37,11 +32,6 @@ export interface Config {
    * The exact git commit when this build was made.
    */
   commit: string,
-
-  /**
-   * Shortened version of commit.
-   */
-  shCommit: string,
 }
 
 declare const config: Config;
